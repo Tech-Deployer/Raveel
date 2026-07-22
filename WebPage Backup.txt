@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Deployer | IT Technical Support Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        techBlue: '#0a192f',
+                        techCyan: '#64ffda',
+                        techSlate: '#8892b0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-[#020c1b] text-gray-100 font-sans overflow-x-hidden">
+
+    <!-- 1. HERO & HEADER BACKGROUND VIDEO -->
+    <div class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between">
+        <video autoplay loop muted playsinline class="video-bg opacity-50">
+            <source src="./Web%20Video%20Page.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-techBlue/90 via-transparent to-[#020c1b] z-10"></div>
+
+        <!-- 2 & 3. FIXED HEADER -->
+        <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[#020c1b]/20 border-b border-gray-900/50">
+            <div class="px-4 py-4 flex justify-between items-center max-w-7xl mx-auto w-full">
+                <div class="flex items-center gap-2">
+                    <img src="./logo.png" alt="Logo" class="w-12 h-12 object-contain">
+                    <div>
+                        <span class="text-2xl font-bold tracking-wider text-white">Tech<span class="text-techCyan">Deployer</span></span>
+                        <p class="text-xs text-techSlate hidden sm:block font-mono">IT Technical Support Services</p>
+                    </div>
+                </div>
+
+                <button onclick="toggleMenu()" class="w-12 h-12 rounded-lg bg-[#0a192f] border border-gray-800 text-gray-100 hover:text-techCyan transition-colors flex items-center justify-center focus:outline-none z-50">
+                    <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Overlay Drawer -->
+        <div id="navMenu" class="fixed top-0 right-0 h-full w-80 bg-techBlue/95 border-l border-gray-800 backdrop-blur-md z-40 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-start pt-28 px-6 gap-4">
+            <a href="#mission" onclick="toggleMenu()" class="w-full text-left p-4 rounded-xl bg-[#020c1b] border border-techCyan/20 hover:border-techCyan transition-all group block">
+                <span class="text-white tracking-widest text-sm uppercase font-mono group-hover:text-techCyan transition-colors">ABOUT</span>
+            </a>
+            <button onclick="revealServices(); toggleMenu();" class="w-full text-left p-4 rounded-xl bg-[#020c1b] border border-techCyan/20 hover:border-techCyan transition-all group block">
+                <span class="text-white tracking-widest text-sm uppercase font-mono group-hover:text-techCyan transition-colors">Our Services</span>
+            </button>
+            <a href="#contact" onclick="toggleMenu()" class="w-full text-left p-4 rounded-xl bg-[#020c1b] border border-techCyan/20 hover:border-techCyan transition-all group block">
+                <span class="text-white tracking-widest text-sm uppercase font-mono group-hover:text-techCyan transition-colors">CONTACT</span>
+            </a>
+        </div>
+
+        <!-- 4. MAIN PAGE / OUR MISSION -->
+        <main id="mission" class="relative z-20 max-w-4xl mx-auto text-center px-6 my-auto pt-32 pb-12">
+            <span class="text-techCyan tracking-widest text-xs uppercase font-mono bg-techCyan/10 px-4 py-1.5 rounded-full border border-techCyan/20">Our Mission</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mt-6 mb-6 leading-tight tracking-tight">
+                Deploying the Future of Technology, Today.
+            </h1>
+            <p class="text-base md:text-lg text-techSlate max-w-3xl mx-auto leading-relaxed mb-10" style="text-align: justify;">
+                We are a team of tech professionals making technology simple and stress-free for your business. We handle a massive range of software, hardware, and networking needs. On the digital side, we build custom web and mobile apps, optimize system speeds, and recover lost data. On the physical side, we do it all—from complex computer repairs and custom workstation builds to designing secure, high-speed networks for entire buildings, labs, and conference halls. Whether you need a quick fix or a complete enterprise setup, we deliver reliable, high-quality results.
+            </p>
+
+            <!-- 5. VIEW SERVICES TOGGLE BUTTON -->
+            <div class="flex justify-center">
+                <button onclick="revealServices()" id="viewServicesBtn" class="group relative px-8 py-4 bg-transparent border-2 border-techCyan text-techCyan font-bold tracking-wide rounded overflow-hidden transition-all duration-300 hover:bg-techCyan/10 hover:shadow-[0_0_25px_rgba(100,255,218,0.25)]">
+                    VIEW SERVICES 
+                    <i class="fa-solid fa-arrow-down ml-2 group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+        </main>
+        <div></div>
+    </div>
+
+    <!-- 6. SERVICES SECTION -->
+    <section id="services-section" class="hidden max-w-7xl mx-auto px-6 py-24 border-t border-gray-900">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-white tracking-wide">Our Services</h2>
+            <p class="text-techSlate mt-2">Select a service below to browse detailed descriptions and dynamic system ecosystem blueprints.</p>
+        </div>
+
+        <!-- Macro-category Segment Tabs Selector -->
+        <div class="flex justify-center gap-4 mb-10 max-w-2xl mx-auto">
+            <button onclick="toggleCategory('digital')" id="cat-tab-digital" class="flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-techCyan/10 text-techCyan border-techCyan/30">
+                Digital & Software
+            </button>
+            <button onclick="toggleCategory('infra')" id="cat-tab-infra" class="flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-[#0a192f]/40 text-gray-400 border-gray-800 hover:text-white">
+                Infrastructure & Hardware
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Side Micro-Service Selection Buttons Drawer Container -->
+            <div class="lg:col-span-5 max-h-[500px] overflow-y-auto pr-2 flex flex-col gap-3 custom-scrollbar" id="services-buttons-list">
+                <!-- Programmatically populated via JavaScript -->
+            </div>
+
+            <!-- Right Side Dynamic Profile Description and Blueprint Visual Terminal -->
+            <div class="lg:col-span-7 bg-[#0a192f]/50 border border-gray-800/80 rounded-2xl p-6 md:p-8 flex flex-col justify-between gap-8 items-start backdrop-blur-md min-h-[420px]">
+                <div class="flex-1 w-full">
+                    <span id="service-badge" class="text-techCyan tracking-widest text-xs uppercase font-mono bg-techCyan/10 px-3 py-1 rounded-md border border-techCyan/20 inline-block mb-3">Service Module</span>
+                    <h3 id="service-title" class="text-2xl font-bold text-white mb-4">Select a Service</h3>
+                    <p id="service-desc" class="text-techSlate text-sm md:text-base leading-relaxed tracking-wide mb-6">
+                        Click on any technical capability from the left panel to display interactive architecture breakdowns and visual environment mockups.
+                    </p>
+                </div>
+                <div class="w-full h-64 rounded-xl overflow-hidden relative shrink-0 bg-gray-900 border border-gray-800 shadow-xl">
+                    <img id="service-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Service Graphic Blueprint" class="w-full h-full object-cover transition-all duration-500 transform scale-100">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. HOW IT WORKS -->
+    <section class="max-w-7xl mx-auto px-6 py-24 border-t border-gray-900 bg-[#020c1b]">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-white tracking-wide">How It Works</h2>
+            <p class="text-techSlate mt-2">Four coordinated operational stages optimized for consumer and enterprise setups.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="p-6 bg-[#0a192f]/30 border border-gray-900 rounded-xl relative hover:border-gray-800 transition-all">
+                <div class="absolute -top-4 left-6 w-9 h-9 rounded-lg bg-techCyan text-techBlue font-bold flex items-center justify-center shadow-lg font-mono">1</div>
+                <i class="fa-solid fa-comments text-techCyan text-2xl mb-4 mt-2"></i>
+                <h4 class="text-lg font-bold text-white mb-2">Secure Contact</h4>
+                <p class="text-xs md:text-sm text-techSlate leading-relaxed font-sans">Reach out instantly via WhatsApp or Email detailing your targeted technological profile parameters.</p>
+            </div>
+            <div class="p-6 bg-[#0a192f]/30 border border-gray-900 rounded-xl relative hover:border-gray-800 transition-all">
+                <div class="absolute -top-4 left-6 w-9 h-9 rounded-lg bg-techCyan text-techBlue font-bold flex items-center justify-center shadow-lg font-mono">2</div>
+                <i class="fa-solid fa-user-gear text-techCyan text-2xl mb-4 mt-2"></i>
+                <h4 class="text-lg font-bold text-white mb-2">Expert Allocation</h4>
+                <p class="text-xs md:text-sm text-techSlate leading-relaxed font-sans">We evaluate the structure of your core request parameters and dispatch the industry specialized architect tier.</p>
+            </div>
+            <div class="p-6 bg-[#0a192f]/30 border border-gray-900 rounded-xl relative hover:border-gray-800 transition-all">
+                <div class="absolute -top-4 left-6 w-9 h-9 rounded-lg bg-techCyan text-techBlue font-bold flex items-center justify-center shadow-lg font-mono">3</div>
+                <i class="fa-solid fa-truck-fast text-techCyan text-2xl mb-4 mt-2"></i>
+                <h4 class="text-lg font-bold text-white mb-2">On-Site Execution</h4>
+                <p class="text-xs md:text-sm text-techSlate leading-relaxed font-sans">Technician implements local setups. If requirements cannot be executed, payment is waived and alternative roadmap guidance is issued.</p>
+            </div>
+            <div class="p-6 bg-[#0a192f]/30 border border-gray-900 rounded-xl relative hover:border-gray-800 transition-all">
+                <div class="absolute -top-4 left-6 w-9 h-9 rounded-lg bg-techCyan text-techBlue font-bold flex items-center justify-center shadow-lg font-mono">4</div>
+                <i class="fa-solid fa-star text-techCyan text-2xl mb-4 mt-2"></i>
+                <h4 class="text-lg font-bold text-white mb-2">Client Valuation</h4>
+                <p class="text-xs md:text-sm text-techSlate leading-relaxed font-sans">Following hardware release clearance, seamlessly loop back to our endpoint system matrix terminal and rank your engineer response.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. WHY TECH DEPLOYER -->
+    <section class="max-w-5xl mx-auto px-6 py-24 border-t border-gray-900">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-white tracking-wide">Why Tech Deployer?</h2>
+            <p class="text-techSlate mt-2">We construct automation environments engineered around sub-millisecond precision arrays.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex gap-4 p-5 rounded-xl bg-[#0a192f]/20 border border-gray-900/60">
+                <i class="fa-solid fa-bolt text-techCyan text-lg mt-1"></i>
+                <div>
+                    <h5 class="text-white font-bold mb-1">Zero Latency Integration</h5>
+                    <p class="text-xs md:text-sm text-techSlate">Our remote software systems hook instantly into your target local architecture ecosystems.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-xl bg-[#0a192f]/20 border border-gray-900/60">
+                <i class="fa-solid fa-shield-halved text-techCyan text-lg mt-1"></i>
+                <div>
+                    <h5 class="text-white font-bold mb-1">Hardened Security Matrices</h5>
+                    <p class="text-xs md:text-sm text-techSlate">All system updates and physical installations strictly verify structural profiles against zero-trust frameworks.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-xl bg-[#0a192f]/20 border border-gray-900/60">
+                <i class="fa-solid fa-sliders text-techCyan text-lg mt-1"></i>
+                <div>
+                    <h5 class="text-white font-bold mb-1">Tailored Deployments</h5>
+                    <p class="text-xs md:text-sm text-techSlate">No unified template pipelines. Your specific structural requirements drive custom configuration builds.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-xl bg-[#0a192f]/20 border border-gray-900/60">
+                <i class="fa-solid fa-headset text-techCyan text-lg mt-1"></i>
+                <div>
+                    <h5 class="text-white font-bold mb-1">Direct Engineering Pipelines</h5>
+                    <p class="text-xs md:text-sm text-techSlate">Speak directly to an active structural core developer without getting routed through static response bots.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. AI TECHNICAL STATION IMAGE AREA -->
+    <section class="relative w-full h-[450px] overflow-hidden flex flex-col justify-center items-center px-6">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80" alt="AI Neural Net Grid" class="absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020c1b] via-transparent to-[#020c1b] z-10"></div>
+        <div class="relative z-20 text-center max-w-2xl">
+            <div class="w-16 h-16 rounded-full bg-techCyan/10 border border-techCyan/30 flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(100,255,218,0.15)]">
+                <i class="fa-solid fa-server text-techCyan text-2xl"></i>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-wide uppercase">Trusted by Homes and Businesses</h2>
+            <p class="text-techSlate mt-4 text-xs md:text-sm font-mono tracking-wider">Securing consumer endpoints & microservice environments worldwide.</p>
+        </div>
+    </section>
+
+    <!-- 10 & 11. CONTACT & BOOKING PORTAL -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-24 border-t border-gray-900">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-white tracking-wide">Book Your On-Site Visit</h2>
+            <p class="text-techSlate mt-2">Tell us what service your deployment stack needs. Explore our contact pipelines below.</p>
+            
+            <div class="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 text-sm font-mono border border-gray-900 bg-[#0a192f]/30 px-6 py-4 rounded-xl max-w-xl mx-auto">
+                <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-phone text-techCyan"></i> +92 309 1583008</span>
+                <span class="hidden sm:inline text-gray-700">|</span>
+                <span class="text-gray-300 flex items-center gap-2"><i class="fa-solid fa-envelope text-techCyan"></i> techdeployer.pk@gmail.com</span>
+            </div>
+        </div>
+
+        <div class="bg-[#0a192f]/40 border border-gray-800/80 rounded-2xl p-8 max-w-md mx-auto text-center shadow-xl backdrop-blur-sm">
+            <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest font-mono text-techSlate">Initialize Connection Action</h4>
+            
+            <div class="grid grid-cols-3 gap-4">
+                <a href="https://wa.me/923091583008" target="_blank" class="flex flex-col items-center justify-center p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-500/40 transition-all group">
+                    <i class="fa-brands fa-whatsapp text-2xl mb-2 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-bold font-mono tracking-wide">WhatsApp</span>
+                </a>
+                
+                <a href="mailto:techdeployer.pk@gmail.com" class="flex flex-col items-center justify-center p-4 rounded-xl bg-sky-500/5 border border-sky-500/20 text-sky-400 hover:bg-sky-500/10 hover:border-sky-500/40 transition-all group">
+                    <i class="fa-solid fa-envelope text-2xl mb-2 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-bold font-mono tracking-wide">Email</span>
+                </a>
+
+                <button onclick="openPopup()" class="flex flex-col items-center justify-center p-4 rounded-xl bg-purple-500/5 border border-purple-500/20 text-purple-400 hover:bg-purple-500/10 hover:border-purple-500/40 transition-all group">
+                    <i class="fa-solid fa-location-dot text-2xl mb-2 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-bold font-mono tracking-wide">Location</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- IN-WEBSITE INTERACTIVE POPUP MODAL -->
+    <div id="locationPopup" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-techBlue border border-techCyan/30 rounded-2xl p-6 max-w-md w-full relative shadow-[0_0_40px_rgba(100,255,218,0.15)] transform scale-95 transition-transform duration-300" id="modalBox">
+            <button onclick="closePopup()" class="absolute top-4 right-4 text-techSlate hover:text-white transition-colors w-8 h-8 flex items-center justify-center bg-gray-900/50 rounded-full border border-gray-800">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 text-purple-400 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center border border-purple-500/30">
+                    <i class="fa-solid fa-building-shield text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white tracking-wide">Operational Node Status</h3>
+            </div>
+            <p class="text-sm text-techSlate leading-relaxed mb-6 font-sans">
+                Tech Deployer operates as a <span class="text-techCyan font-semibold">completely remote company without any physical real estate or office address</span>. Our engineering experts coordinate completely through decentralized digital control rooms, deploying direct architectural assistance to your home or enterprise hardware parameters.
+            </p>
+            <button onclick="closePopup()" class="w-full py-3 bg-techCyan/10 border border-techCyan/30 text-techCyan font-bold rounded-xl hover:bg-techCyan/20 transition-all text-xs font-mono tracking-widest uppercase">
+                ACKNOWLEDGE NODE
+            </button>
+        </div>
+    </div>
+
+    <!-- 12. FOOTER -->
+    <footer class="bg-[#020c1b] border-t border-gray-950 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center gap-6 text-center">
+            <div class="flex gap-8 text-xs font-mono tracking-wider uppercase text-techSlate">
+                <button onclick="revealServices()" class="hover:text-techCyan transition-colors focus:outline-none">Services</button>
+                <a href="#contact" class="hover:text-techCyan transition-colors">Contact</a>
+                <a href="#mission" class="hover:text-techCyan transition-colors">About</a>
+            </div>
+            <hr class="w-16 border-gray-900">
+            <div class="text-xs text-techSlate space-y-1.5 font-sans">
+                <p class="text-gray-500">&copy; All rights reserved. Tech Deployer.</p>
+                <p class="font-mono text-gray-500 text-[11px]">Founded by <span class="text-gray-400 font-sans font-medium">Muhammad Raveel</span> | 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT ACTIONS -->
+    <script>
+        let currentCategory = 'digital';
+
+        const serviceData = {
+            digital: [
+                {
+                    id: "web-dev",
+                    title: "Web & App Development",
+                    icon: "fa-code",
+                    badge: "Digital Development",
+                    desc: "We engineer fast, secure, and modern responsive websites and mobile applications tailored precisely to your brand. Our custom layouts guarantee smooth usability on computers and smartphones alike.",
+                    img: "./Web%20Development%20Service.jpg"
+                },
+                {
+                    id: "sys-opt",
+                    title: "System Optimization",
+                    icon: "fa-gauge-high",
+                    badge: "IT Support",
+                    desc: "We eliminate hidden operating system performance bottlenecks, clear bloatware files, and adjust registry mechanics. Your computers will instantly boot faster and execute daily operations without lag.",
+                    img: "./System%20Optimization%20Service.jpg"
+                },
+                {
+                    id: "virus-rem",
+                    title: "Virus & Malware Removal",
+                    icon: "fa-shield-virus",
+                    badge: "Software Security",
+                    desc: "Our structural diagnostics deeply scan files to purge ransom viruses, aggressive spyware, and background trackers. We configure robust active firewalls to stop future digital infections securely.",
+                    img: "./Virus%20Removal%20Service.jpg"
+                },
+                {
+                    id: "data-rec",
+                    title: "Data Recovery",
+                    icon: "fa-database",
+                    badge: "IT Support",
+                    desc: "We implement advanced algorithmic file searches to trace and extract missing business records, media, and folders. We rescue files from accidentally deleted nodes or corrupted storage drives.",
+                    img: "./Data%20Recovery%20Service.jpg"
+                },
+                {
+                    id: "os-inst",
+                    title: "Windows & OS Installation",
+                    icon: "fa-laptop-code",
+                    badge: "Software Services",
+                    desc: "Clean deployments of verified Windows platforms or alternative operating suites customized to match device setups. Includes complete framework license validation, driver upgrades, and vital system tools.",
+                    img: "./Window%20Installation%20Service.jpg"
+                },
+                {
+                    id: "soft-inst",
+                    title: "Software Installations",
+                    icon: "fa-box-open",
+                    badge: "Software Services",
+                    desc: "We safely install enterprise office applications, engineering platforms, and tailored design suites without issues. We test and configure program file properties to avoid runtime operational crashes.",
+                    img: "./Software%20Installation%20Service.jpg"
+                },
+                {
+                    id: "cv-build",
+                    title: "CV & Resume Building",
+                    icon: "fa-file-invoice",
+                    badge: "Digital Services",
+                    desc: "We format high-impact corporate resumes designed carefully to bypass automatic screening software filters (ATS). We showcase your skills perfectly to grab the immediate focus of hiring teams.",
+                    img: "./Resume%20Building%20Service.jpg"
+                }
+            ],
+            infra: [
+                {
+                    id: "net-setup",
+                    title: "Network Setup & Configuration",
+                    icon: "fa-network-wired",
+                    badge: "Networking Infrastructure",
+                    desc: "We design and install reliable local business networks using high-speed routers, wireless access points, and hardware switches. We guarantee dead-zone-free Wi-Fi connections across any layout.",
+                    img: "./Network%20Setup%20Service.jpg"
+                },
+                {
+                    id: "lab-net",
+                    title: "Labs Networking",
+                    icon: "fa-computer",
+                    badge: "Networking Infrastructure",
+                    desc: "Custom high-density structured network wiring built for educational institutes, training rooms, and research facilities. We optimize server communication channels for fast data sharing across multiple systems.",
+                    img: "./Lab%20Networking%20Service.jpg"
+                },
+                {
+                    id: "conf-hall",
+                    title: "Conference Hall Setup",
+                    icon: "fa-headset",
+                    badge: "Hardware Installation",
+                    desc: "We transform standard meeting rooms into smart, connected boardrooms with clean cable systems. We integrate crisp display feeds, smart conferencing nodes, and clear audio equipment.",
+                    img: "./Conference%20Hall%20Service.jpg"
+                },
+                {
+                    id: "comp-rep",
+                    title: "Computer & Laptop Repairing",
+                    icon: "fa-screwdriver-wrench",
+                    badge: "Hardware Support",
+                    desc: "Expert hardware repairs for computing machines including broken screen replacement, internal power troubleshooting, and circuit testing. We fix complex component failures on all major system brands.",
+                    img: "./Computer%20Repair%20Service.jpg"
+                },
+                {
+                    id: "hw-inst",
+                    title: "Hardware Installation",
+                    icon: "fa-memory",
+                    badge: "Hardware Installation",
+                    desc: "Safe physical assembly of high-speed memory modules, storage arrays, graphics components, or centralized servers. We configure your hardware profiles to achieve absolute component compatibility.",
+                    img: "./Hardware%20Installation%20Service.jpg"
+                },
+                {
+                    id: "multi-inst",
+                    title: "Multimedia Installation",
+                    icon: "fa-photo-film",
+                    badge: "Hardware Installation",
+                    desc: "Professional structural mounting of overhead digital projection lenses, electronic presentation screens, and specialized smart tracking cameras. Perfect framing calibration for great visual clarity.",
+                    img: "./Multimedia%20Installation%20Service.jpg"
+                },
+                {
+                    id: "cctv-inst",
+                    title: "CCTV Installation",
+                    icon: "fa-video",
+                    badge: "Hardware Installation",
+                    desc: "Complete layout deployment of high-definition security surveillance nodes across property blindspots. Includes linking smart digital recording boxes (NVR) for secure live mobile streaming feeds.",
+                    img: "./CCTV%20Installation%20Service.jpg"
+                },
+                {
+                    id: "print-inst",
+                    title: "Printer & Photocopier Installation",
+                    icon: "fa-print",
+                    badge: "Hardware Installation",
+                    desc: "We integrate enterprise printing machines and shared scanners cleanly into your local internet framework. We configure wireless access profiles so any staff member can print securely.",
+                    img: "./Printer%20Installation%20Service.jpg"
+                },
+                {
+                    id: "bulk-pure",
+                    title: "High Scale Purchasing",
+                    icon: "fa-cart-flatbed-suitcases",
+                    badge: "Infrastructure Logistics",
+                    desc: "We manage bulk commercial sourcing of computing parts, networking components, and office equipment directly from top tier channels. Save big and secure verified hardware assets.",
+                    img: "./Bulk%20Purchasing%20Service.jpg"
+                }
+            ]
+        };
+
+        function toggleCategory(catKey) {
+            currentCategory = catKey;
+            
+            const digitalTab = document.getElementById('cat-tab-digital');
+            const infraTab = document.getElementById('cat-tab-infra');
+            
+            if (catKey === 'digital') {
+                digitalTab.className = "flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-techCyan/10 text-techCyan border-techCyan/30";
+                infraTab.className = "flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-[#0a192f]/40 text-gray-400 border-gray-800 hover:text-white";
+            } else {
+                infraTab.className = "flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-techCyan/10 text-techCyan border-techCyan/30";
+                digitalTab.className = "flex-1 py-3 px-4 font-mono font-bold tracking-wider uppercase border text-center rounded-xl transition-all text-xs md:text-sm bg-[#0a192f]/40 text-gray-400 border-gray-800 hover:text-white";
+            }
+
+            renderServiceButtons();
+            if(serviceData[catKey] && serviceData[catKey].length > 0) {
+                selectService(serviceData[catKey][0].id);
+            }
+        }
+
+        function renderServiceButtons() {
+            const container = document.getElementById('services-buttons-list');
+            container.innerHTML = '';
+
+            serviceData[currentCategory].forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `btn-${item.id}`;
+                btn.onclick = () => selectService(item.id);
+                btn.className = "service-item-btn flex items-center gap-4 w-full p-4 rounded-xl text-left border border-gray-800/80 bg-[#0a192f]/40 text-gray-400 hover:bg-[#0a192f]/70 transition-all duration-200 shrink-0";
+                
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-lg bg-gray-800/80 text-gray-400 flex items-center justify-center shrink-0 text-base">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <div class="truncate">
+                        <h4 class="font-bold text-xs md:text-sm text-gray-300 truncate">${item.title}</h4>
+                        <p class="text-[11px] text-techSlate truncate mt-0.5">${item.badge}</p>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectService(serviceId) {
+            const activeData = serviceData[currentCategory].find(item => item.id === serviceId);
+            if (!activeData) return;
+
+            document.getElementById('service-badge').innerText = activeData.badge;
+            document.getElementById('service-title').innerText = activeData.title;
+            document.getElementById('service-desc').innerText = activeData.desc;
+            
+            const imageEl = document.getElementById('service-img');
+            imageEl.style.opacity = '0.3';
+            
+            setTimeout(() => {
+                imageEl.src = activeData.img;
+                imageEl.style.opacity = '1';
+            }, 150);
+
+            const buttons = document.querySelectorAll('.service-item-btn');
+            buttons.forEach(btn => {
+                btn.className = "service-item-btn flex items-center gap-4 w-full p-4 rounded-xl text-left border border-gray-800/80 bg-[#0a192f]/40 text-gray-400 hover:bg-[#0a192f]/70 transition-all duration-200 shrink-0";
+                const ib = btn.querySelector('div');
+                if(ib) ib.className = "w-10 h-10 rounded-lg bg-gray-800/80 text-gray-400 flex items-center justify-center shrink-0 text-base";
+                const titleText = btn.querySelector('h4');
+                if(titleText) titleText.className = "font-bold text-xs md:text-sm text-gray-300 truncate";
+            });
+
+            const activeBtn = document.getElementById(`btn-${serviceId}`);
+            if (activeBtn) {
+                activeBtn.className = "service-item-btn flex items-center gap-4 w-full p-4 rounded-xl text-left border border-techCyan/40 bg-[#0a192f] text-white shadow-[0_0_15px_rgba(100,255,218,0.05)] transition-all duration-200 shrink-0";
+                const targetIb = activeBtn.querySelector('div');
+                if(targetIb) targetIb.className = "w-10 h-10 rounded-lg bg-techCyan/10 text-techCyan flex items-center justify-center shrink-0 text-base";
+                const targetTitle = activeBtn.querySelector('h4');
+                if(targetTitle) targetTitle.className = "font-bold text-xs md:text-sm text-white truncate";
+            }
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            const icon = document.getElementById('menuIcon');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('translate-x-full');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        function revealServices() {
+            const servicesSec = document.getElementById('services-section');
+            servicesSec.classList.remove('hidden');
+            servicesSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleCategory('digital');
+        });
+
+        function openPopup() {
+            const popup = document.getElementById('locationPopup');
+            const box = document.getElementById('modalBox');
+            popup.classList.replace('hidden', 'flex');
+            setTimeout(() => {
+                popup.classList.add('opacity-100');
+                box.classList.replace('scale-95', 'scale-100');
+            }, 10);
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('locationPopup');
+            const box = document.getElementById('modalBox');
+            popup.classList.remove('opacity-100');
+            box.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => {
+                popup.classList.replace('flex', 'hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
